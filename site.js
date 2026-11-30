@@ -1,6 +1,6 @@
 (function(){
   var top=document.querySelector('.top'), burger=document.querySelector('.burger');
-  function onScroll(){ if(!document.body.classList.contains('legal-page')) top.classList.toggle('solid', window.scrollY>40); }
+  function onScroll(){ if(!document.body.classList.contains('legal-page')) top.classList.toggle('scrolled', window.scrollY>10); }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   if(burger){
     burger.addEventListener('click',function(){var o=top.classList.toggle('open');burger.setAttribute('aria-expanded',o);});

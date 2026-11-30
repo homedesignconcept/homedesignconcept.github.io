@@ -264,3 +264,68 @@ a.c-card:hover{background:rgba(255,255,255,.14);border-color:var(--ocre)}
   .moyens-head,.moyens-grid{grid-template-columns:1fr;gap:20px}
   .m-col{padding:24px}
 }
+
+/* ===== Retouches 30/11 : plus clair, 2 couleurs d'activité ===== */
+:root{--chaux:#fbfaf7;--pierre:#f3efe8;--bleu:#2a6f97;--bleu-d:#1d5677;--bleu-l:#e6f0f6;--ink2:#4f5359}
+body{background:var(--chaux)}
+/* en-tête toujours clair */
+.top{color:var(--ink);background:rgba(251,250,247,.92);backdrop-filter:blur(10px)}
+.top .logo-w{display:none}.top .logo-d{display:block}
+.top.scrolled{box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(0,0,0,.25)}
+/* hero clair */
+.hero{min-height:auto;background:linear-gradient(180deg,#fff 0%,var(--chaux) 100%);color:var(--ink);justify-content:flex-start}
+.hero-bg{display:none}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:130px;padding-bottom:64px}
+.hero h1{max-width:none;font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.08}
+.hero h1 .c1{color:var(--ocre)}
+.hero h1 .c2{color:var(--bleu)}
+.hero h1 .et{color:var(--ink);font-weight:500;font-size:.7em}
+.hero .lead{color:var(--ink2)}
+.hero .btn-ghost{color:var(--ink);border-color:var(--ink);background:transparent}
+.hero .btn-ghost:hover{background:var(--ink);color:#fff}
+.g-badge{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink);font-size:.92rem;transition:border-color .2s}
+.g-badge:hover{border-color:var(--ocre)}
+.stars{color:#f2a900;letter-spacing:2px;font-size:1.05rem}
+.hero-pics{position:relative;height:520px}
+.hero-pics figure{position:absolute;margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px -28px rgba(0,0,0,.45)}
+.hero-pics img{width:100%;height:100%;object-fit:cover}
+.hp1{inset:0 18% 24% 0}
+.hp2{inset:46% 0 0 34%;border:6px solid #fff}
+.tag{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;color:#fff}
+.t1{background:var(--ocre)}.t2{background:var(--bleu)}
+.hero-strip{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);backdrop-filter:none}
+.strip-in span{color:var(--ink2);border-left-color:var(--line)}
+.strip-in b{color:var(--ink)}
+/* pôle 2 en bleu */
+.kicker.k2{color:var(--bleu)}
+.kicker.light.k2{color:#bfe0f2}
+.metier.alt{background:var(--bleu-l)}
+.metier.p2 .tile svg{stroke:var(--bleu)}
+.metier.p2 .tile:hover{border-color:#b9d6e8}
+/* méthode claire */
+.methode{background:var(--pierre);color:var(--ink)}
+.methode .kicker.light{color:var(--ocre-d)}
+.steps li::before{background:var(--line)}
+.steps span{color:var(--ocre-d);background:#fff}
+.steps p{color:var(--ink2)}
+/* zone */
+.deps span:nth-child(1){background:var(--ocre);border-color:var(--ocre);color:#fff}
+.deps span:nth-child(2){background:var(--bleu);border-color:var(--bleu);color:#fff}
+.deps span:nth-child(-n+2) b{color:#fff}
+/* contact chaleureux */
+.contact-in{background:linear-gradient(115deg,var(--ocre) 0%,#b55d20 48%,var(--bleu-d) 100%)}
+.contact-in::before{display:none}
+.contact .kicker.light{color:#fff}
+.contact-txt p{color:rgba(255,255,255,.92)}
+.c-card{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35)}
+.lbl{color:#fff;opacity:.85}
+/* pied de page moins noir */
+.foot{background:#22262b}
+@media (max-width:980px){.hero-in{grid-template-columns:1fr;gap:36px}.hero-pics{height:420px}}
+@media (max-width:760px){
+  .hero-in{padding-top:104px;padding-bottom:40px}
+  .hero-pics{height:300px}
+  .hp1{inset:0 12% 22% 0}.hp2{inset:42% 0 0 38%;border-width:4px}
+  .top.open{background:var(--chaux)}
+  .tag{font-size:.72rem;left:10px;bottom:10px}
+}
