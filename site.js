@@ -37,3 +37,12 @@
   lb.addEventListener('click',function(e){if(e.target===lb) close();});
   document.addEventListener('keydown',function(e){if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1);});
 })();
+
+// diaporama des photos de l'accueil
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.slides').forEach(function(s,k){
+    var imgs=s.querySelectorAll('img'); if(imgs.length<2) return; var i=0;
+    setTimeout(function(){ setInterval(function(){ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); },5000); }, k*2500);
+  });
+})();

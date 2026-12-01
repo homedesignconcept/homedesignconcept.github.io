@@ -329,3 +329,51 @@ body{background:var(--chaux)}
   .top.open{background:var(--chaux)}
   .tag{font-size:.72rem;left:10px;bottom:10px}
 }
+
+/* ===== 30/11 soir : diaporama accueil + avis défilants ===== */
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 7s linear;transform:scale(1.04)}
+.slides img.on{opacity:1;transform:scale(1)}
+.slides .tag{z-index:2}
+.avis{padding:100px 0 90px;background:#fff;border-top:1px solid var(--line);overflow:hidden}
+.avis-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.avis-head h2{margin:0}
+.avis-cta{display:flex;gap:10px;flex-wrap:wrap}
+.avis .btn-ghost{color:var(--ink);border-color:var(--ink);background:transparent}
+.avis-track{display:flex;width:max-content;animation:defile 60s linear infinite}
+.avis-track:hover{animation-play-state:paused}
+.avis-row{display:flex;gap:20px;padding-right:20px}
+.avis-card{margin:0;width:340px;flex:none;background:var(--chaux);border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 20px;display:flex;flex-direction:column;gap:14px}
+.avis-card blockquote{margin:0;font-size:.98rem;line-height:1.55;color:var(--ink)}
+.avis-card figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.avis-card figcaption span{color:var(--mute)}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:600px){.avis{padding:72px 0 64px}.avis-card{width:280px;padding:20px}.avis-track{animation-duration:45s}}
+@media (prefers-reduced-motion:reduce){.avis-track{animation:none;width:auto;overflow-x:auto;padding:0 24px}.avis-row[aria-hidden]{display:none}.slides img{transition:none}}
+
+/* ===== 01/12 : accueil mieux proportionné, contact plus discret ===== */
+.hero-in{grid-template-columns:1fr 1fr;gap:64px;padding-top:124px;padding-bottom:56px}
+.hero .kicker{font-size:.68rem;letter-spacing:.14em;margin-bottom:1.1em}
+.hero h1{font-size:clamp(1.7rem,3vw,2.55rem);line-height:1.16;font-weight:750;letter-spacing:-.025em;margin-bottom:.6em}
+.hero h1 .et{font-size:.82em;font-weight:500}
+.hero .lead{font-size:1.02rem;line-height:1.7;max-width:33em}
+.hero-pics{height:440px}
+.cta-soft{gap:20px;align-items:center;margin-top:1.5em}
+.cta-soft .btn{box-shadow:none}
+.tel-link{display:inline-flex;align-items:center;gap:8px;color:var(--ink2);text-decoration:none;font-weight:600;font-size:.95rem;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.tel-link svg{width:16px;height:16px;fill:currentColor}
+.tel-link:hover{color:var(--ocre-d);border-bottom-color:currentColor}
+.hero .g-badge{margin-top:16px;padding:0;border:0;background:none;font-size:.84rem;color:var(--ink2);gap:8px}
+.hero .g-badge .stars{font-size:.85rem;letter-spacing:1px}
+@media (max-width:760px){
+  .hero-in{grid-template-columns:1fr;gap:32px;padding-top:108px;padding-bottom:36px}
+  .hero h1{font-size:1.65rem}
+  .hero .lead{font-size:.98rem}
+  .hero-pics{height:320px}
+}
+@media (max-width:980px) and (min-width:761px){.hero-in{grid-template-columns:1fr;gap:36px}.hero-pics{height:400px}}
+.strip-in b{font-size:1.15rem}
+.strip-in span{font-size:.86rem}
+.hero-strip .strip-in{padding-top:2px;padding-bottom:2px}
+.menu .btn-sm{background:transparent;color:var(--ocre-d);border:1.5px solid var(--ocre);padding:8px 16px;font-size:.88rem}
+.menu .btn-sm:hover{background:var(--ocre);color:#fff}
+.call-fab{width:50px;height:50px}.call-fab svg{width:22px;height:22px}
